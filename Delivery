@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legit Delivery</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f2f4f7;
+            color: #333;
+        }
+
+        header {
+            background-color: #0078D7;
+            color: white;
+            text-align: center;
+            padding: 25px 0;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+
+        header p {
+            font-size: 1.1em;
+        }
+
+        .hero {
+            background-color: #ffffff;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .hero img {
+            width: 350px;
+            height: auto;
+        }
+
+        section {
+            background-color: white;
+            margin: 25px auto;
+            padding: 25px;
+            max-width: 800px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #0078D7;
+            border-bottom: 2px solid #0078D7;
+            padding-bottom: 5px;
+        }
+
+        ul {
+            list-style-type: square;
+            padding-left: 20px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input, textarea, button {
+            padding: 10px;
+            font-size: 1em;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            background-color: #0078D7;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #005ea6;
+        }
+
+        footer {
+            text-align: center;
+            background-color: #0078D7;
+            color: white;
+            padding: 15px 0;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .hero img {
+                width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🚚 Legit Delivery</h1>
+        <p>Fast, Reliable & Secure Nationwide Delivery</p>
+    </header>
+
+    <section class="hero">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/40/Delivery_truck_vector.svg" alt="Delivery Truck">
+        <h2>Your Package, Our Priority!</h2>
+        <p>We deliver across the nation — safely, quickly, and affordably.</p>
+    </section>
+
+    <section class="about">
+        <h2>About Us</h2>
+        <p>At Legit Delivery, we take pride in offering trusted logistics and courier services across the country.
+        Our dedicated drivers and tracking technology ensure your package arrives safely and on time.</p>
+    </section>
+
+    <section class="services">
+        <h2>Our Services</h2>
+        <ul>
+            <li>Same-day & next-day delivery</li>
+            <li>Secure parcel handling</li>
+            <li>Door-to-door courier service</li>
+            <li>International shipping</li>
+            <li>Real-time tracking updates</li>
+        </ul>
+    </section>
+
+    <section class="track">
+        <h2>Track Your Delivery</h2>
+        <form onsubmit="return trackPackage(event)">
+            <label for="tracking-id">Enter Tracking ID:</label>
+            <input type="text" id="tracking-id" placeholder="e.g. LGD1234567" required>
+            <button type="submit">Track Package</button>
+        </form>
+        <p id="tracking-result" style="margin-top:10px; color:green;"></p>
+    </section>
+
+    <section class="feedback">
+        <h2>Customer Feedback</h2>
+        <form onsubmit="return sendFeedback(event)">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="email" id="email" placeholder="Your Email" required>
+            <textarea id="message" rows="4" placeholder="Write your feedback here..." required></textarea>
+            <button type="submit">Submit Feedback</button>
+        </form>
+        <p id="feedback-result" style="margin-top:10px; color:blue;"></p>
+    </section>
+
+    <section class="contact">
+        <h2>Contact Us</h2>
+        <p>Email: contact@legitdelivery.com</p>
+        <p>Phone: +1 (555) 123-4567</p>
+        <p>Location: 125 Express Lane, Pittsburgh, PA</p>
+    </section>
+
+    <footer>
+        <p>© 2025 Legit Delivery. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function trackPackage(event) {
+            event.preventDefault();
+            const trackingId = document.getElementById('tracking-id').value.trim();
+            const result = document.getElementById('tracking-result');
+            result.textContent = trackingId ? 
+                `Package with Tracking ID ${trackingId} is currently in transit 🚚.` :
+                'Please enter a valid Tracking ID.';
+        }
+
+        function sendFeedback(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const result = document.getElementById('feedback-result');
+            result.textContent = `Thanks ${name}! Your feedback has been received ✅.`;
+        }
+    </script>
+
+</body>
+</html>
